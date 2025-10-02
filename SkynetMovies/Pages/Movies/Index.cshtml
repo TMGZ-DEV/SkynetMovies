@@ -1,0 +1,89 @@
+﻿@page
+@model SkynetMovies.Pages.Movies.IndexModel
+
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+
+<form>
+    <p>
+        <label>Title: <input type="text" asp-for="SearchString" /></label>
+        <input type="submit" class="btn btn-primary" value="Filter" />
+        <label>@Model.Movie.Count()</label>
+    </p>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                <a asp-page="./Index" asp-route-sortOrder="@ViewData["NameSort"]">@Html.DisplayNameFor(model => model.Movie[0].Name)</a>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Movie[0].DateSortie)
+            </th>
+            <th>
+                <a asp-page="./Index" asp-route-sortOrder="@ViewData["NoteSort"]">@Html.DisplayNameFor(model => model.Movie[0].Note)</a>
+            </th>
+            <th>
+                <a asp-page="./Index" asp-route-sortOrder="@ViewData["TimeSort"]">@Html.DisplayNameFor(model => model.Movie[0].Time)</a>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Movie[0].Director)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Movie) {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DateSortie)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Note)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Time)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Director)
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@{
+    var previousPage = Model.PageNumber - 1;
+    var nextPage = Model.PageNumber + 1;
+}
+
+<div>
+    @if (Model.HasPreviousPage){
+        <a asp-page="./Index" asp-route-pageNumber="1">First</a>
+        <a asp-page="./Index" asp-route-pageNumber="@(Model.PageNumber - 1)">Previous</a>
+        <a asp-page="./Index" asp-route-pageNumber="@previousPage">@previousPage</a>
+    }
+
+    @if (Model.HasNextPage){
+        <a>...</a>
+        <a asp-page="./Index" asp-route-pageNumber="@nextPage">@nextPage</a>
+        <a asp-page="./Index" asp-route-pageNumber="@(Model.PageNumber + 1)">Next</a>
+        <a asp-page="./Index" asp-route-pageNumber="@Model.TotalPages">Last</a>
+    }
+</div>
